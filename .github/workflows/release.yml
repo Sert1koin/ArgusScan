@@ -80,18 +80,31 @@ jobs:
         run: |
           set -euo pipefail
           BIN="target/${{ matrix.target }}/release/argus"
-          file "$BIN"
-          DESCRIPTION="$(file -b "$BIN")"
-          echo "description: $DESCRIPTION"
+
+          if [ ! -f "$BIN" ]; then
+            echo "::error::binary not found: $BIN"
+            exit 1
+          fi
+
+          # LC_ALL=C forces English output, so the pattern match below does not
+          # depend on the runner's locale.
+          DESCRIPTION="$(LC_ALL=C file -b "$BIN")"
+          echo "file: $DESCRIPTION"
+
           case "$DESCRIPTION" in
-            *"statically linked"*)
+            *"dynamically linked"*)
+              echo "::error::binary is dynamically linked"
+              exit 1
+              ;;
+            *"static-pie linked"* | *"statically linked"*)
               echo "OK: statically linked"
               ;;
             *)
-              echo "::error::binary is not statically linked"
+              echo "::error::could not confirm static linkage"
               exit 1
               ;;
           esac
+
           "$BIN" --version
 
       - name: Package artifact

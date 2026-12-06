@@ -54,7 +54,7 @@ sudo sh install.sh            # install system-wide (you run sudo, not the scrip
 ### Pin a specific version
 
 ```bash
-sh install.sh --version v0.2.0
+sh install.sh --version v0.2.1
 ```
 
 ---
@@ -62,7 +62,7 @@ sh install.sh --version v0.2.0
 ## Verify the installation
 
 ```bash
-argus --version     # argus 0.2.0
+argus --version     # argus 0.2.1
 argus --help
 ```
 

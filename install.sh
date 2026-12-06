@@ -48,7 +48,7 @@ Environment:
 Examples:
   $0                              # latest release to /usr/local/bin/argus
   $0 --prefix "\$HOME/.local"     # no sudo needed
-  $0 --version v0.2.0             # pin a release
+  $0 --version v0.2.1             # pin a release
 EOF
 }
 
@@ -137,7 +137,7 @@ fi
 
 if [ -z "$VERSION" ]; then
     die "could not determine the latest release (no releases yet, or GitHub unreachable).
-       Pass an explicit version, e.g.: $0 --version v0.2.0"
+       Pass an explicit version, e.g.: $0 --version v0.2.1"
 fi
 
 case "$VERSION" in
