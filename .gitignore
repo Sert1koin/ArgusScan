@@ -1,0 +1,17 @@
+# Build artifacts
+/target
+
+# Compiled binaries
+/main
+/src/main
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak

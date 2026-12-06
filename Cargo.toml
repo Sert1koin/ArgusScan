@@ -1,0 +1,8 @@
+[package]
+name = "argusscan"
+version = "0.2.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["net", "time", "rt-multi-thread", "macros", "sync"] }

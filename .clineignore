@@ -1,0 +1,17 @@
+# Build artifacts
+target/
+
+# Git internals
+.git/
+
+# Editor and OS files
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
