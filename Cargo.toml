@@ -6,3 +6,7 @@ edition = "2024"
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 tokio = { version = "1", features = ["net", "time", "rt-multi-thread", "macros", "sync"] }
+
+[[bin]]
+name = "argus"
+path = "src/main.rs"

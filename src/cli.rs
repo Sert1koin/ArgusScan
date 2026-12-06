@@ -2,7 +2,7 @@ use clap::Parser;
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "argusscan",
+    name = "argus",
     version,
     about = "A simple TCP network scanner written in Rust"
 )]
